@@ -9,17 +9,11 @@ for(const a of assets.filter(x=>x.quantity)){
  model.images=[a.id,a.back||a.id].map(id=>({mimeType:'image/avif',uri:'/resources/'+id+'.avif'}));model.textures=[0,1].map(source=>({extensions:{EXT_texture_avif:{source}}}));model.extensionsUsed=['EXT_texture_avif'];model.extensionsRequired=['EXT_texture_avif'];
  await fs.writeFile(out+'pieces/'+a.id+'.gltf',JSON.stringify(model));
 }
-// Reuse Settlers' private-area geometry, SVG and materials exactly.
-const privateArea=JSON.parse(await fs.readFile(root+'sources/private-play-area/model.gltf'));
-privateArea.images[0].uri='/resources/private-play-area.svg';privateArea.buffers[0].uri='/resources/private-play-area.bin';
-await fs.copyFile(root+'sources/private-play-area/face.svg',out+'resources/private-play-area.svg');
-await fs.copyFile(root+'sources/private-play-area/geometry.bin',out+'resources/private-play-area.bin');
-await fs.writeFile(out+'pieces/private-play-area.gltf',JSON.stringify(privateArea));
 const die=JSON.parse(await fs.readFile(root+'sources/die/die.gltf'));for(const x of [...die.images,...die.buffers])await fs.copyFile(root+'sources/die/'+path.basename(x.uri),out+x.uri.slice(1));await fs.writeFile(out+'pieces/die.gltf',JSON.stringify(die));
 const game=JSON.parse(await fs.readFile(root+'sources/game.json'));
 // Keep the saved layout and shuffled card order on every rebuild.
 const walk=xs=>xs.flatMap(x=>[x,...walk(x.children||[])]);const pieces=walk(game.children);if(pieces.length!==374)throw Error('Expected 374 pieces, got '+pieces.length);
-const needed=new Set(pieces.map(x=>x.src));for(const p of [...needed]){const model=JSON.parse(await fs.readFile(out+p));for(const x of [...(model.images||[]),...(model.buffers||[])])if(x.uri&&!x.uri.startsWith('data:'))needed.add(x.uri.replace(/^\//,''));}
+const needed=new Set(pieces.map(x=>x.src).filter(Boolean));for(const p of [...needed]){const model=JSON.parse(await fs.readFile(out+p));for(const x of [...(model.images||[]),...(model.buffers||[])])if(x.uri&&!x.uri.startsWith('data:'))needed.add(x.uri.replace(/^\//,''));}
 const license=await fs.readFile(root+'LICENSE.md');await fs.writeFile(out+'LICENSE.md',license);needed.add('LICENSE.md');
 const contents={},files=[];const types={gltf:'model/gltf+json',avif:'image/avif',webp:'image/webp',svg:'image/svg+xml',bin:'application/octet-stream',md:'text/markdown'};
 for(const name of [...needed].sort()){const data=await fs.readFile(out+name);contents[name]=data;files.push({path:name,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex'),mediaType:types[name.split('.').at(-1)]||'application/octet-stream'});}

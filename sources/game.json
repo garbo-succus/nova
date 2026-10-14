@@ -1,25 +1,31 @@
 {
   "@probability": {
+    "type": "game",
+    "schema": {
+      "id": "urn:probability:schema:game@1",
+      "contentHash": "sha256:835c09ca30dcd88279b744d2f2baa293ccdc739ab111dd7d7e66a0a0ce266071"
+    },
     "declaration": {
       "formatVersion": 1,
+      "storageSchema": {
+        "id": "urn:probability:schema:game@1",
+        "contentHash": "sha256:835c09ca30dcd88279b744d2f2baa293ccdc739ab111dd7d7e66a0a0ce266071"
+      },
       "projection": {
         "kind": "storage-mapping",
         "storageMapping": {
-          "contentHash": "sha256:c5053edd6f4914ee4afa16bd8297f5060a53fc6953d2eb2794cbd16049d69de6",
-          "id": "urn:probability:mapping:game-automerge@1"
+          "id": "urn:probability:mapping:game-automerge@1",
+          "contentHash": "sha256:eef56b03625cdd235a085b2ca943b4d21331dcea18f6b78fde25b7aa62031f2b"
         }
-      },
-      "storageSchema": {
-        "contentHash": "sha256:d44478925c28f3b90189ae44f782e627e60cf69daf6af43a1a537a1c8b223924",
-        "id": "urn:probability:schema:game@1"
       }
-    },
-    "schema": {
-      "contentHash": "sha256:d44478925c28f3b90189ae44f782e627e60cf69daf6af43a1a537a1c8b223924",
-      "id": "urn:probability:schema:game@1"
     },
     "schemas": {
       "urn:probability:mapping:game-automerge@1": {
+        "kind": "storage-mapping",
+        "formatVersion": 1,
+        "id": "urn:probability:mapping:game-automerge@1",
+        "contentHash": "sha256:eef56b03625cdd235a085b2ca943b4d21331dcea18f6b78fde25b7aa62031f2b",
+        "dependencies": [],
         "body": {
           "model": "json-tree-v1",
           "relations": {
@@ -124,6 +130,12 @@
                   ],
                   "write": {}
                 },
+                "tags": {
+                  "path": [
+                    "tags"
+                  ],
+                  "write": {}
+                },
                 "tint": {
                   "path": [
                     "tint"
@@ -140,17 +152,17 @@
             }
           },
           "schema": {
-            "contentHash": "sha256:d44478925c28f3b90189ae44f782e627e60cf69daf6af43a1a537a1c8b223924",
+            "contentHash": "sha256:835c09ca30dcd88279b744d2f2baa293ccdc739ab111dd7d7e66a0a0ce266071",
             "id": "urn:probability:schema:game@1"
           }
-        },
-        "contentHash": "sha256:c5053edd6f4914ee4afa16bd8297f5060a53fc6953d2eb2794cbd16049d69de6",
-        "dependencies": [],
-        "formatVersion": 1,
-        "id": "urn:probability:mapping:game-automerge@1",
-        "kind": "storage-mapping"
+        }
       },
       "urn:probability:schema:game@1": {
+        "kind": "schema",
+        "formatVersion": 1,
+        "id": "urn:probability:schema:game@1",
+        "contentHash": "sha256:835c09ca30dcd88279b744d2f2baa293ccdc739ab111dd7d7e66a0a0ce266071",
+        "dependencies": [],
         "body": {
           "description": "Probability game state. Pieces are stored as a compact recursive physical tree and projected as ordered rows with source-provided occurrence identity.",
           "relations": {
@@ -300,6 +312,12 @@
                     "kind": "string"
                   }
                 },
+                "tags": {
+                  "optional": true,
+                  "type": {
+                    "kind": "json"
+                  }
+                },
                 "tint": {
                   "optional": true,
                   "type": {
@@ -327,20 +345,14 @@
               "relationId": "probability.piece@1"
             }
           }
-        },
-        "contentHash": "sha256:d44478925c28f3b90189ae44f782e627e60cf69daf6af43a1a537a1c8b223924",
-        "dependencies": [],
-        "formatVersion": 1,
-        "id": "urn:probability:schema:game@1",
-        "kind": "schema"
+        }
       }
-    },
-    "type": "game"
+    }
   },
   "title": "Nova",
   "surfaceSize": [
-    1.2,
-    2.02
+    1,
+    1
   ],
   "children": [
     {
@@ -353,7 +365,7 @@
       "position": [
         0,
         null,
-        -0.33
+        -0.265
       ],
       "rotation": [
         0,
@@ -373,7 +385,7 @@
       "position": [
         -0.2,
         null,
-        0.035
+        0.089
       ],
       "rotation": [
         0,
@@ -516,9 +528,9 @@
         0.13335
       ],
       "position": [
-        -0.415,
+        -0.365,
         null,
-        -0.43
+        -0.365
       ],
       "rotation": [
         0,
@@ -1262,9 +1274,9 @@
         0.13335
       ],
       "position": [
-        0.415,
+        0.365,
         null,
-        -0.43
+        -0.365
       ],
       "rotation": [
         0,
@@ -2008,9 +2020,9 @@
         0.13335
       ],
       "position": [
-        -0.415,
+        -0.365,
         null,
-        -0.16
+        -0.095
       ],
       "rotation": [
         0,
@@ -2754,9 +2766,9 @@
         0.13335
       ],
       "position": [
-        0.415,
+        0.365,
         null,
-        -0.16
+        -0.095
       ],
       "rotation": [
         0,
@@ -3500,9 +3512,9 @@
         0.09525
       ],
       "position": [
-        -0.09,
+        -0.45,
         null,
-        0.2
+        0.224
       ],
       "rotation": [
         3.141592653589793,
@@ -4129,9 +4141,9 @@
         0.09525
       ],
       "position": [
-        0,
+        -0.36,
         null,
-        0.2
+        0.224
       ],
       "rotation": [
         3.141592653589793,
@@ -4758,9 +4770,9 @@
         0.09525
       ],
       "position": [
-        0.09,
+        -0.27,
         null,
-        0.2
+        0.224
       ],
       "rotation": [
         3.141592653589793,
@@ -5387,9 +5399,9 @@
         0.016
       ],
       "position": [
-        0.26,
+        -0.16,
         null,
-        0.2
+        0.224
       ],
       "rotation": [
         3.141592653589793,
@@ -6310,9 +6322,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6330,9 +6342,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6350,9 +6362,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6370,9 +6382,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6390,9 +6402,9 @@
         0.016
       ],
       "position": [
-        -0.41,
+        -0.375,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6410,9 +6422,9 @@
         0.016
       ],
       "position": [
-        -0.385,
+        -0.35,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6430,9 +6442,9 @@
         0.016
       ],
       "position": [
-        -0.36,
+        -0.325,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6450,9 +6462,9 @@
         0.016
       ],
       "position": [
-        -0.335,
+        -0.3,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6470,9 +6482,9 @@
         0.016
       ],
       "position": [
-        -0.31,
+        -0.275,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6490,9 +6502,9 @@
         0.016
       ],
       "position": [
-        -0.285,
+        -0.25,
         null,
-        0.16
+        0.334
       ],
       "rotation": [
         0,
@@ -6510,9 +6522,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6530,9 +6542,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6550,9 +6562,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6570,9 +6582,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6590,9 +6602,9 @@
         0.016
       ],
       "position": [
-        -0.41,
+        -0.375,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6610,9 +6622,9 @@
         0.016
       ],
       "position": [
-        -0.385,
+        -0.35,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6630,9 +6642,9 @@
         0.016
       ],
       "position": [
-        -0.36,
+        -0.325,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6650,9 +6662,9 @@
         0.016
       ],
       "position": [
-        -0.335,
+        -0.3,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6670,9 +6682,9 @@
         0.016
       ],
       "position": [
-        -0.31,
+        -0.275,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6690,9 +6702,9 @@
         0.016
       ],
       "position": [
-        -0.285,
+        -0.25,
         null,
-        0.186
+        0.36
       ],
       "rotation": [
         0,
@@ -6710,9 +6722,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6730,9 +6742,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6750,9 +6762,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6770,9 +6782,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6790,9 +6802,9 @@
         0.016
       ],
       "position": [
-        -0.41,
+        -0.375,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6810,9 +6822,9 @@
         0.016
       ],
       "position": [
-        -0.385,
+        -0.35,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6830,9 +6842,9 @@
         0.016
       ],
       "position": [
-        -0.36,
+        -0.325,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6850,9 +6862,9 @@
         0.016
       ],
       "position": [
-        -0.335,
+        -0.3,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6870,9 +6882,9 @@
         0.016
       ],
       "position": [
-        -0.31,
+        -0.275,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6890,9 +6902,9 @@
         0.016
       ],
       "position": [
-        -0.285,
+        -0.25,
         null,
-        0.212
+        0.386
       ],
       "rotation": [
         0,
@@ -6910,9 +6922,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -6930,9 +6942,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -6950,9 +6962,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -6970,9 +6982,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -6990,9 +7002,9 @@
         0.016
       ],
       "position": [
-        -0.41,
+        -0.375,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7010,9 +7022,9 @@
         0.016
       ],
       "position": [
-        -0.385,
+        -0.35,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7030,9 +7042,9 @@
         0.016
       ],
       "position": [
-        -0.36,
+        -0.325,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7050,9 +7062,9 @@
         0.016
       ],
       "position": [
-        -0.335,
+        -0.3,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7070,9 +7082,9 @@
         0.016
       ],
       "position": [
-        -0.31,
+        -0.275,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7090,9 +7102,9 @@
         0.016
       ],
       "position": [
-        -0.285,
+        -0.25,
         null,
-        0.238
+        0.412
       ],
       "rotation": [
         0,
@@ -7299,9 +7311,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7319,9 +7331,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7549,9 +7561,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7611,9 +7623,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7673,9 +7685,9 @@
         0.016
       ],
       "position": [
-        -0.41,
+        -0.375,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7735,9 +7747,9 @@
         0.016
       ],
       "position": [
-        -0.385,
+        -0.35,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7755,9 +7767,9 @@
         0.016
       ],
       "position": [
-        -0.36,
+        -0.325,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7796,9 +7808,9 @@
         0.016
       ],
       "position": [
-        -0.335,
+        -0.3,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7858,9 +7870,9 @@
         0.016
       ],
       "position": [
-        -0.31,
+        -0.275,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7878,9 +7890,9 @@
         0.016
       ],
       "position": [
-        -0.285,
+        -0.25,
         null,
-        0.264
+        0.438
       ],
       "rotation": [
         0,
@@ -7898,9 +7910,9 @@
         0.016
       ],
       "position": [
-        -0.51,
+        -0.475,
         null,
-        0.29
+        0.464
       ],
       "rotation": [
         0,
@@ -7918,9 +7930,9 @@
         0.016
       ],
       "position": [
-        -0.485,
+        -0.45,
         null,
-        0.29
+        0.464
       ],
       "rotation": [
         0,
@@ -7938,9 +7950,9 @@
         0.016
       ],
       "position": [
-        -0.46,
+        -0.425,
         null,
-        0.29
+        0.464
       ],
       "rotation": [
         0,
@@ -7958,9 +7970,9 @@
         0.016
       ],
       "position": [
-        -0.435,
+        -0.4,
         null,
-        0.29
+        0.464
       ],
       "rotation": [
         0,
@@ -7978,9 +7990,9 @@
         0.016
       ],
       "position": [
-        0.32,
+        -0.19,
         null,
-        0.2
+        0.304
       ],
       "rotation": [
         1.5707963267948966,
@@ -7998,9 +8010,9 @@
         0.016
       ],
       "position": [
-        0.34800000000000003,
+        -0.162,
         null,
-        0.2
+        0.304
       ],
       "rotation": [
         1.5707963267948966,
@@ -8018,9 +8030,9 @@
         0.016
       ],
       "position": [
-        0.376,
+        -0.134,
         null,
-        0.2
+        0.304
       ],
       "rotation": [
         1.5707963267948966,
@@ -8038,9 +8050,9 @@
         0.016
       ],
       "position": [
-        0.404,
+        -0.106,
         null,
-        0.2
+        0.304
       ],
       "rotation": [
         1.5707963267948966,
@@ -8058,9 +8070,9 @@
         0.016
       ],
       "position": [
-        0.432,
+        -0.078,
         null,
-        0.2
+        0.304
       ],
       "rotation": [
         1.5707963267948966,
@@ -8071,16 +8083,15 @@
       "children": []
     },
     {
-      "src": "pieces/private-play-area.gltf",
       "size": [
         0.4,
         0.004,
         0.4
       ],
       "position": [
-        0,
+        0.25,
         null,
-        0.665
+        0.25
       ],
       "rotation": [
         0,
@@ -8089,12 +8100,9 @@
       ],
       "fixed": true,
       "children": [],
-      "tint": [
-        1,
-        1,
-        1,
-        1
-      ]
+      "tags": {
+        "private-play-area": true
+      }
     }
   ]
 }
