@@ -13,7 +13,13 @@ const die=JSON.parse(await fs.readFile(root+'sources/die/die.gltf'));for(const x
 const game=JSON.parse(await fs.readFile(root+'sources/game.json'));
 // Keep the saved layout and shuffled card order on every rebuild.
 const walk=xs=>xs.flatMap(x=>[x,...walk(x.children||[])]);const pieces=walk(game.children);if(pieces.length!==374)throw Error('Expected 374 pieces, got '+pieces.length);
-const needed=new Set(pieces.map(x=>x.src).filter(Boolean));for(const p of [...needed]){const model=JSON.parse(await fs.readFile(out+p));for(const x of [...(model.images||[]),...(model.buffers||[])])if(x.uri&&!x.uri.startsWith('data:'))needed.add(x.uri.replace(/^\//,''));}
+const needed = new Set();
+for (const piece of pieces) {
+ if (!piece.src) continue;
+ if (!piece.src.startsWith('./')) throw Error('Expected a local model reference: ' + piece.src);
+ needed.add(piece.src.slice(2));
+}
+for(const p of [...needed]){const model=JSON.parse(await fs.readFile(out+p));for(const x of [...(model.images||[]),...(model.buffers||[])])if(x.uri&&!x.uri.startsWith('data:'))needed.add(x.uri.replace(/^\//,''));}
 const license=await fs.readFile(root+'LICENSE.md');await fs.writeFile(out+'LICENSE.md',license);needed.add('LICENSE.md');
 const contents={},files=[];const types={gltf:'model/gltf+json',avif:'image/avif',webp:'image/webp',svg:'image/svg+xml',bin:'application/octet-stream',md:'text/markdown'};
 for(const name of [...needed].sort()){const data=await fs.readFile(out+name);contents[name]=data;files.push({path:name,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex'),mediaType:types[name.split('.').at(-1)]||'application/octet-stream'});}
