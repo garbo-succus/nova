@@ -7750,8 +7750,5 @@
         "@garbo-succus/private-play-area": true
       }
     }
-  ],
-  "@patchwork": {
-    "type": "probability0"
-  }
+  ]
 }

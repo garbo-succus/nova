@@ -23,7 +23,7 @@ for(const p of [...needed]){const model=JSON.parse(await fs.readFile(out+p));for
 const license=await fs.readFile(root+'LICENSE.md');await fs.writeFile(out+'LICENSE.md',license);needed.add('LICENSE.md');
 const contents={},files=[];const types={gltf:'model/gltf+json',avif:'image/avif',webp:'image/webp',svg:'image/svg+xml',bin:'application/octet-stream',md:'text/markdown'};
 for(const name of [...needed].sort()){const data=await fs.readFile(out+name);contents[name]=data;files.push({path:name,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex'),mediaType:types[name.split('.').at(-1)]||'application/octet-stream'});}
-const release=JSON.parse(await fs.readFile(root+'sources/release-schema.json'));release.game=game;release.files=files;contents['release.json']=strToU8(JSON.stringify(release));contents['package.json']=strToU8(JSON.stringify({name:'Nova',main:'release.json'}));
-for(const name of ['release.json','package.json'])await fs.writeFile(out+name,contents[name]);
+const release=JSON.parse(await fs.readFile(root+'sources/package-schema.json'));release.game=game;release.files=files;contents['game.json']=strToU8(JSON.stringify(release));contents['package.json']=strToU8(JSON.stringify({name:'Nova',main:'game.json'}));
+for(const name of ['game.json','package.json'])await fs.writeFile(out+name,contents[name]);
 const zipped=zipSync(contents,{level:9});const check=unzipSync(zipped);for(const[name,data]of Object.entries(contents))if(!Buffer.from(check[name]).equals(data))throw Error('ZIP mismatch '+name);
 await fs.writeFile(root+'dist/nova.probability.zip',zipped);console.log(JSON.stringify({pieces:pieces.length,files:files.length,bytes:zipped.length}));
