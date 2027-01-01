@@ -27,7 +27,7 @@ const planets=assets.filter(a=>a.kind==='planet'&&a.quantity).flatMap(a=>Array.f
 let n=0;for(const a of assets.filter(a=>a.quantity&&a.kind==='counter'&&!used.has(a.id))){stack(Array.from({length:a.quantity},()=>piece(a.id)),-.475+(n%10)*.025,.28+Math.floor(n/10)*.026);n++;}
 for(let i=0;i<5;i++)roots.push({src:'./pieces/die.gltf',size:[.016,.016,.016],position:[round(-.19+i*.028),null,.25],rotation:[Math.PI/2,0,Math.PI/2],fixed:false,children:[]});
 // Functional private play area, preserved when resetting the setup.
-roots.push({tags:{'private-play-area':true},size:[.4,.004,.4],position:[.25,null,.196],rotation:[0,0,0],fixed:true,children:[]});
+roots.push({tags:{'@garbo-succus/private-play-area':true},size:[.4,.004,.4],position:[.25,null,.196],rotation:[0,0,0],fixed:true,children:[]});
 for(const a of assets.filter(a=>a.quantity))if(used.get(a.id)!==a.quantity+(a.id==='reference'?3:0))throw Error(`Quantity mismatch ${a.id}: ${used.get(a.id)} / ${a.quantity}`);
 // Centre the compact layout on the 1 × 1 m table, keeping millimetre positions.
 for(const p of roots){p.position[0]=round(p.position[0]);p.position[2]=round(p.position[2]+.054);}

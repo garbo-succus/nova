@@ -7747,7 +7747,7 @@
       "fixed": true,
       "children": [],
       "tags": {
-        "private-play-area": true
+        "@garbo-succus/private-play-area": true
       }
     }
   ],
