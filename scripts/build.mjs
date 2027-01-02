@@ -9,7 +9,21 @@ for(const a of assets.filter(x=>x.quantity)){
  model.images=[a.id,a.back||a.id].map(id=>({mimeType:'image/avif',uri:'/resources/'+id+'.avif'}));model.textures=[0,1].map(source=>({extensions:{EXT_texture_avif:{source}}}));model.extensionsUsed=['EXT_texture_avif'];model.extensionsRequired=['EXT_texture_avif'];
  await fs.writeFile(out+'pieces/'+a.id+'.gltf',JSON.stringify(model));
 }
-const die=JSON.parse(await fs.readFile(root+'sources/die/die.gltf'));for(const x of [...die.images,...die.buffers])await fs.copyFile(root+'sources/die/'+path.basename(x.uri),out+x.uri.slice(1));await fs.writeFile(out+'pieces/die.gltf',JSON.stringify(die));
+{
+  const model = JSON.parse(await fs.readFile(root + 'sources/die/die.gltf'));
+  const faces = model.extras?.probability?.faces;
+  if (faces?.length !== 6 || faces.some((face, i) => face.name !== String(i + 1) || face.rotation?.length !== 3)) {
+    throw new Error('Expected the Classic die with six numbered face rotations');
+  }
+  for (const resource of [...model.images, ...model.buffers]) {
+    // The meshopt fallback buffer has no external file.
+    if (!resource.uri) continue;
+    const name = path.basename(resource.uri);
+    await fs.copyFile(root + 'sources/die/' + name, out + 'resources/' + name);
+    resource.uri = '/resources/' + name;
+  }
+  await fs.writeFile(out + 'pieces/die.gltf', JSON.stringify(model));
+}
 const game=JSON.parse(await fs.readFile(root+'sources/game.json'));
 // Keep the saved layout and shuffled card order on every rebuild.
 const walk=xs=>xs.flatMap(x=>[x,...walk(x.children||[])]);const pieces=walk(game.children);if(pieces.length!==374)throw Error('Expected 374 pieces, got '+pieces.length);

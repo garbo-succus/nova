@@ -25,7 +25,7 @@ for(const [i,color] of ['red','blue','green','yellow'].entries()){
 for(const [i,deck] of ['Civilian','Diplomatic','Military'].entries())stack(shuffle(assets.filter(a=>a.kind==='card'&&a.quantity&&a.id.startsWith(deck)).map(a=>piece(a.id,0,0,true))),-.45+i*.09,.17);
 const planets=assets.filter(a=>a.kind==='planet'&&a.quantity).flatMap(a=>Array.from({length:a.quantity},()=>piece(a.id,0,0,true)));stack(shuffle(planets),-.16,.17);
 let n=0;for(const a of assets.filter(a=>a.quantity&&a.kind==='counter'&&!used.has(a.id))){stack(Array.from({length:a.quantity},()=>piece(a.id)),-.475+(n%10)*.025,.28+Math.floor(n/10)*.026);n++;}
-for(let i=0;i<5;i++)roots.push({src:'./pieces/die.gltf',size:[.016,.016,.016],position:[round(-.19+i*.028),null,.25],rotation:[Math.PI/2,0,Math.PI/2],fixed:false,children:[]});
+for(let i=0;i<5;i++)roots.push({src:'./pieces/die.gltf',size:[.016,.016,.016],position:[round(-.19+i*.028),null,.25],rotation:[0,-Math.PI/2,0],fixed:false,children:[]});
 // Functional private play area, preserved when resetting the setup.
 roots.push({tags:{'@garbo-succus/private-play-area':true},size:[.4,.004,.4],position:[.25,null,.196],rotation:[0,0,0],fixed:true,children:[]});
 for(const a of assets.filter(a=>a.quantity))if(used.get(a.id)!==a.quantity+(a.id==='reference'?3:0))throw Error(`Quantity mismatch ${a.id}: ${used.get(a.id)} / ${a.quantity}`);
